@@ -116,9 +116,8 @@ abstract class SchemaBuilder implements Flushable
                 $infoLinkUrl = 'https://schema.org/' . $shortClassName;
                 $infoLink = '<a href="' . $infoLinkUrl . '"  target="_blank" rel="noopener noreferrer">' . $shortClassName . '</a>';
                 return $infoLink;
-            } else {
-                return 'Error: could not generate schema';
             }
+            return 'Error: could not generate schema';
         }
 
         return null;

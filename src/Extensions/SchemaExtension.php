@@ -60,7 +60,8 @@ class SchemaExtension extends Extension
                 if (! empty($getVars)) {
                     if (count($_GET) > 1) {
                         return;
-                    } elseif (array_intersect(array_keys($getVars), Config::inst()->get(static::class, 'exempted_get_vars')) !== []) {
+                    }
+                    if (array_intersect(array_keys($getVars), Config::inst()->get(static::class, 'exempted_get_vars')) !== []) {
                         return;
                     }
                 }
