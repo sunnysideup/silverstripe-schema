@@ -1,0 +1,60 @@
+{
+<<<<<<< HEAD
+  "name": "bramdeleeuw/silverstripe-schema",
+  "description": "Add schema to a Silverstripe page",
+  "type": "silverstripe-vendormodule",
+  "keywords": [
+    "silverstripe",
+    "schema",
+    "schema.org",
+    "structured data",
+    "knowledge graph"
+  ],
+  "license": "BSD-3-Clause",
+  "authors": [
+    {
+      "name": "Bram de Leeuw",
+      "email": "bram@broarm.nl"
+=======
+    "name": "bramdeleeuw/silverstripe-schema",
+    "description": "Add schema to a Silverstripe page",
+    "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "schema",
+        "schema.org",
+        "structured data",
+        "knowledge graph"
+    ],
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Bram de Leeuw",
+            "email": "bram@broarm.nl"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "silverstripe/framework": "^6",
+        "silverstripe/cms": "^6",
+        "spatie/schema-org": "^5",
+        "sunnysideup/array2ul": "dev-main"
+    },
+    "autoload": {
+        "psr-4": {
+            "Broarm\\Schema\\": "src"
+        }
+>>>>>>> dce925c (FIX: cleanup)
+    }
+  ],
+  "require": {
+    "silverstripe/framework": "^6.0",
+    "spatie/schema-org": "^4",
+    "sunnysideup/array2ul": "dev-main"
+  },
+  "autoload": {
+    "psr-4": {
+      "Broarm\\Schema\\": "src"
+    }
+  }
+}
