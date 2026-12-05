@@ -9,7 +9,6 @@
 
 namespace Broarm\Schema\Builders;
 
-use Page;
 use Broarm\Schema\SchemaBuilder;
 use DateTimeImmutable;
 use SilverStripe\Core\Config\Config;

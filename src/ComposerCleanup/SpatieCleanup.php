@@ -36,6 +36,7 @@ class SpatieCleanup implements Flushable
 
     private static $keep_folders = [
         'vendor/spatie/schema-org/src/Exceptions',
+        'vendor/spatie/schema-org/src/Concerns',
     ];
 
     private static $keep_files = [

@@ -2,7 +2,6 @@
 
 namespace Broarm\Schema\Builders;
 
-use Page;
 use Broarm\Schema\SchemaBuilder;
 use SilverStripe\Control\Director;
 use SilverStripe\SiteConfig\SiteConfig;
