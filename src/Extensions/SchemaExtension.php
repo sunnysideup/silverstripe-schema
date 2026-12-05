@@ -88,7 +88,7 @@ class SchemaExtension extends Extension
             $owner = $this->getOwner();
             $array = $schemaBuilder->getSchemaFromCache($owner);
             if (!empty($array)) {
-                $string = str_replace('$', '&#36;', json_encode($array, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+                $string = str_replace('$', '&#36;', json_encode($array, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP));
                 Requirements::insertHeadTags(
                     '<script type="application/ld+json">' . $string . '</script>',
                     $schemaBuilder::class
@@ -180,7 +180,7 @@ class SchemaExtension extends Extension
                 )->setSummaryLabelKeys(['@type']),
                 LiteralField::create(
                     'SchemaDotOrgPrintOutDetails',
-                    '<h2 style="margin-top: 20px">Raw Data</h2><pre style="overflow: hidden">' . json_encode($this->getSchemaOrgTestData(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</pre>'
+                    '<h2 style="margin-top: 20px">Raw Data</h2><pre style="overflow: hidden">' . htmlspecialchars((string) json_encode($this->getSchemaOrgTestData(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '</pre>'
                 ),
             ]
         );

@@ -65,7 +65,7 @@ abstract class SchemaBuilder implements Flushable
         /** @var CacheInterface $cache */
         $cache = Injector::inst()->get(CacheInterface::class . '.schema_org');
         if ((bool) $cache->has($key)) {
-            $return = unserialize((string) $cache->get($key));
+            $return = unserialize((string) $cache->get($key), ['allowed_classes' => false]);
             return is_array($return) ? $return : null;
         }
 
