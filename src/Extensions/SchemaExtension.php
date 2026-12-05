@@ -9,24 +9,22 @@
 
 namespace Broarm\Schema;
 
+use SilverStripe\Core\Extension;
 use Broarm\Schema\SchemaBuilder;
 use SilverStripe\Control\Controller;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\FieldList;
-use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\LiteralField;
-use SilverStripe\ORM\DataExtension;
 use SilverStripe\Versioned\Versioned;
 use SilverStripe\VersionedAdmin\Controllers\HistoryViewerController;
 use SilverStripe\View\Requirements;
 use Sunnysideup\ArrayToUl\Form\Fields\ExpandableArrayListField;
-use Sunnysideup\ArrayToUl\Form\Fields\ExpandableJsonField;
 use Sunnysideup\ArrayToUl\View\ExpandableArrayList;
 
 /**
  * SchemaExtension
  */
-class SchemaExtension extends DataExtension
+class SchemaExtension extends Extension
 {
     private static $exempted_get_vars = [
         'start',
@@ -39,32 +37,34 @@ class SchemaExtension extends DataExtension
      *
      * @param $tags
      */
-    public function MetaTags(&$tags)
+    public function updateMetaTags(&$tags)
     {
         $curr = Controller::curr();
-        if ($curr) {
+        if ($curr instanceof Controller) {
             $request = Controller::curr()->getRequest();
             if ($request) {
                 if ($request->isAjax()) {
                     return;
                 }
+
                 if ($request->param('Action')) {
                     return;
                 }
+
                 $postVars = $request->postVars();
                 if (! empty($postVars)) {
                     return;
                 }
+
                 $getVars = $request->getVars();
                 if (! empty($getVars)) {
                     if (count($_GET) > 1) {
                         return;
-                    } else {
-                        if (!empty(array_intersect(array_keys($getVars), Config::inst()->get(static::class, 'exempted_get_vars')))) {
-                            return;
-                        }
+                    } elseif (array_intersect(array_keys($getVars), Config::inst()->get(static::class, 'exempted_get_vars')) !== []) {
+                        return;
                     }
                 }
+
                 $schemaBuilders = $this->getSchemasOrg();
                 /** @var SchemaBuilder $schemaBuilder */
                 foreach ($schemaBuilders as $schemaBuilder) {
@@ -90,7 +90,7 @@ class SchemaExtension extends DataExtension
                 $string = str_replace('$', '&#36;', json_encode($array, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
                 Requirements::insertHeadTags(
                     '<script type="application/ld+json">' . $string . '</script>',
-                    get_class($schemaBuilder)
+                    $schemaBuilder::class
                 );
             }
         }
@@ -109,6 +109,7 @@ class SchemaExtension extends DataExtension
         if ($owner->hasMethod('getSchemasOrgOverride')) {
             $schemas = $owner->getSchemasOrgOverride($schemas);
         }
+
         $schemas = array_unique($schemas);
         foreach ($schemas as $schema) {
             if (class_exists($schema)) {
@@ -120,6 +121,7 @@ class SchemaExtension extends DataExtension
                 user_error('Schema class ' . $schema . ' does not exist', E_USER_WARNING);
             }
         }
+
         return $array;
     }
 
@@ -133,6 +135,7 @@ class SchemaExtension extends DataExtension
                 $list[] = $v;
             }
         }
+
         return $list;
     }
 
@@ -157,6 +160,7 @@ class SchemaExtension extends DataExtension
         $data = json_encode($this->getSchemaOrgTestData(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         $array = json_decode($data, true);
         $array = $this->beautifySchemaDotOrgData($array);
+
         $fields->addFieldsToTab(
             'Root.Schema',
             [
@@ -183,7 +187,7 @@ class SchemaExtension extends DataExtension
 
     public function getSchemaTestLink(): string
     {
-        return 'https://validator.schema.org/#url=' . urlencode($this->getOwner()->AbsoluteLink());
+        return 'https://validator.schema.org/#url=' . urlencode((string) $this->getOwner()->AbsoluteLink());
 
     }
 
@@ -195,10 +199,12 @@ class SchemaExtension extends DataExtension
             } elseif ($key === '@context') {
                 unset($data[$key]);
             }
+
             // elseif ($key === '@type') {
             //     $value = "<b style=\"color: var(--pink, #e83e8c);\">$value</b>";
             // } else
         }
+
         unset($value);
         return $data;
     }
@@ -218,6 +224,7 @@ class SchemaExtension extends DataExtension
                 }
             }
         }
+
         return $all;
     }
 
