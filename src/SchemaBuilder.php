@@ -65,7 +65,7 @@ abstract class SchemaBuilder implements Flushable
         /** @var CacheInterface $cache */
         $cache = Injector::inst()->get(CacheInterface::class . '.schema_org');
         if ((bool) $cache->has($key)) {
-            $return = unserialize((string) $cache->get($key));
+            $return = unserialize((string) $cache->get($key), ['allowed_classes' => false]);
             return is_array($return) ? $return : null;
         }
 
@@ -95,7 +95,7 @@ abstract class SchemaBuilder implements Flushable
 
     public function escapeJson($string): string
     {
-        $string = strip_tags((string) $string);
+        $string = $this->htmlToPlainText((string) $string);
         $string = preg_replace('/\s+/', ' ', $string);
         return trim((string) $string);
     }
@@ -116,12 +116,19 @@ abstract class SchemaBuilder implements Flushable
                 $infoLinkUrl = 'https://schema.org/' . $shortClassName;
                 $infoLink = '<a href="' . $infoLinkUrl . '"  target="_blank" rel="noopener noreferrer">' . $shortClassName . '</a>';
                 return $infoLink;
-            } else {
-                return 'Error: could not generate schema';
             }
+            return 'Error: could not generate schema';
         }
 
         return null;
+    }
+
+    private function htmlToPlainText(string $html): string
+    {
+        $html = preg_replace('#<(br|/p|/h[1-6]|/div|/li|/tr|/td|/blockquote)[^>]*>#i', ' ', $html);
+        $text = strip_tags($html);
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return trim(preg_replace('/\s+/', ' ', $text));
     }
 
 
