@@ -10,6 +10,7 @@
 namespace Broarm\Schema\Builders;
 
 use Broarm\Schema\SchemaBuilder;
+use Page;
 use Spatie\SchemaOrg\BreadcrumbList;
 use Spatie\SchemaOrg\ListItem;
 
@@ -30,10 +31,11 @@ class BreadcrumbsSchema extends SchemaBuilder
         $breadcrumbList = $page->getBreadcrumbItems();
         if ($breadcrumbList->count() > 1) {
             $obj = new BreadcrumbList();
-            foreach ($breadcrumbList as $pos => $page) {
+            $breadcrumbs = [];
+            foreach ($breadcrumbList as $pos => $breadcrumbPage) {
                 $breadcrumb = new ListItem();
-                $breadcrumb->item((new WebPageSchema())->getSchema($page));
-                $breadcrumb->name($this->escapeJson($page->Title));
+                $breadcrumb->item((new WebPageSchema())->getSchema($breadcrumbPage));
+                $breadcrumb->name($this->escapeJson($breadcrumbPage->Title));
                 $breadcrumb->position($pos + 1);
                 $breadcrumbs[] = $breadcrumb;
             }
