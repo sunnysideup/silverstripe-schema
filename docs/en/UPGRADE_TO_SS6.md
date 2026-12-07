@@ -18,14 +18,6 @@
 - Delete any stale copies of these files in your project or deployment.
 - Run `dev/build?flush=1` after upgrading.
 
-## Security fixes
-
-- JSON-LD output in `SchemaExtension` is now encoded with `JSON_HEX_TAG | JSON_HEX_AMP`. Content containing `</script>` can no longer break out of the script tag (XSS). Output now contains `\u003C`, `\u003E` and `\u0026` instead of `<`, `>` and `&`. This is equivalent for JSON parsers, but update any tests that compare the raw string.
-- The raw schema JSON shown in the CMS "Raw Data" `<pre>` is now HTML-escaped (XSS).
-- `SchemaBuilder` now calls `unserialize()` on cached data with `allowed_classes => false`. Cached values must be plain arrays and scalars.
-
-⚠️ **BREAKING CHANGE:** If your custom builders put objects into the schema cache, they will no longer be restored (they become `__PHP_Incomplete_Class`). Return plain arrays from builders, then flush the `schema_org` cache.
-
 ## Known issues to resolve manually
 
 **🚨 CRITICAL REVIEW REQUIRED: `src/ComposerCleanup/SpatieCleanup.php` deletes files in `vendor/` and runs `exec('composer dump-autoload')` on every flush. This is risky, especially in production or read-only deployments. Review whether you want it, and disable or remove it if not.**
