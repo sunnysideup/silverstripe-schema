@@ -1,5 +1,5 @@
 {
-    "name": "bramdeleeuw/silverstripe-schema",
+    "name": "sunnysideup/silverstripe-schema",
     "description": "Add schema to a Silverstripe page",
     "type": "silverstripe-vendormodule",
     "keywords": [
